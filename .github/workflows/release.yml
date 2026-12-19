@@ -1,0 +1,67 @@
+name: Build Release
+
+on:
+  release:
+    types: [published]
+
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: Windows-x64
+            extension: .exe
+
+          - os: ubuntu-latest
+            platform: Linux-x64
+            extension: ''
+
+          - os: ubuntu-24.04-arm
+            platform: Linux-arm64
+            extension: ''
+
+          - os: macos-15
+            platform: macOS-arm64
+            extension: ''
+
+          - os: macos-15-intel
+            platform: macOS-x64
+            extension: ''
+
+    runs-on: ${{ matrix.os }}
+
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+    steps:
+      - name: Checkout release source
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+
+      - name: Compile
+        shell: bash
+        run: |
+          g++ -std=c++17 -O2 main.cpp \
+            -o "IUPAC-${TAG}-${{ matrix.platform }}${{ matrix.extension }}"
+
+      - name: Upload executable to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$TAG" \
+            "IUPAC-${TAG}-${{ matrix.platform }}${{ matrix.extension }}" \
+            --clobber
