@@ -1,0 +1,7 @@
+/main
+*.exe
+*.out
+*.o
+*.dSYM/
+.DS_Store
+.github/modernize/

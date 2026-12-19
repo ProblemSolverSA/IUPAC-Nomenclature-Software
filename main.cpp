@@ -296,6 +296,11 @@ int main()
             IUPACName += "ane";
     }
 
-    cout << "The IUPAC name for the compound with SMILES notation " << smiles << " is: " << IUPACName << endl;
+    cout << "The IUPAC name for the compound with SMILES notation " << smiles << " is: " << IUPACName << endl << endl << endl;
+
+
+
+
+    cout << "Thanks for using IUPAC Nomenclature Software! If you have any feedback or suggestions, please feel free to reach out to us at our " << hyperlink("Email Address","mailto:shivamawasthi0212@gmail.com?subject=IUPAC%20Nomenclature%20Software%20Query") << "." << endl;
     return 0;
 }
