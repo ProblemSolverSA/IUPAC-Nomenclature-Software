@@ -10,7 +10,7 @@ on:
         required: true
         default: v0.1.0
         type: string
-  # One-time rebuild when the old workflow is replaced on main.
+  # One-time rebuild when the Windows test fix lands on main.
   push:
     branches: [main]
     paths: ['.github/workflows/release.yml']
@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'push' || github.event.before == '259ec0f27e89d49219b52d1e3f760ae5ad09f7ae'
+    if: github.event_name != 'push' || github.event.before == '27046a46d1d6f84de455d52cfe41a93648e4f869'
     strategy:
       fail-fast: false
       matrix:
@@ -163,7 +163,7 @@ jobs:
           env = os.environ.copy()
           if windows:
               # A developer PATH could conceal missing runtime dependencies.
-              env["PATH"] = str(pathlib.Path(env["SystemRoot"]) / "System32")
+              env["PATH"] = str(pathlib.Path(os.environ["SYSTEMROOT"]) / "System32")
           exe = folder / ("IUPAC.exe" if windows else "IUPAC")
           cases = {"C": "methane", "CC=CC": "but-2-ene", "C#CC#CCCC": "hepta-1,3-diyne",
                    "C=CCC#C": "pent-1-en-4-yne", "C#CCC=C": "pent-1-en-4-yne"}
@@ -177,7 +177,7 @@ jobs:
           for smiles in cases:
               check([str(exe)], smiles)
           if windows:
-              launch = [env["COMSPEC"], "/d", "/c", "call", str(folder / "Launch.bat")]
+              launch = [os.environ["COMSPEC"], "/d", "/c", "call", str(folder / "Launch.bat")]
           else:
               launch = [str(folder / ("Launch.command" if sys.platform == "darwin" else "Launch.sh"))]
           check(launch, "CC=CC")

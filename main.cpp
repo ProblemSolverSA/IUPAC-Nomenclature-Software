@@ -106,11 +106,6 @@ tuple<string, bool, bool> wordRoot(int noOfCarbonsInPrincipalChain)
         result = "undec";
         isStartingWithVowel = true;
     }
-    // else if(noOfCarbonsInPrincipalChain == 12)
-    // {
-    //     result = "heneicos";
-    //     isStartingWithVowel = true;
-    // }
     else if(noOfCarbonsInPrincipalChain > 11 && noOfCarbonsInPrincipalChain < 100)
     {
         tuple<string, bool, bool> onesNumeralResult = onesNumeral(noOfCarbonsInPrincipalChain % 10);
